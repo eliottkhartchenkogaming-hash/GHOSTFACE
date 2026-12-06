@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GHOSTFACE</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="profile">
+            <img src="images/profil.png"fff?text=GF"
+                 alt="Photo de profil">
+
+            <h1>GHOSTFACE</h1>
+
+            <p>Bienvenue dans mon univers.</p>
+        </div>
+
+        <div class="links">
+
+
+<div class="links">
+
+    <a id="discordLink" href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="link">
+    <i class="fa-brands fa-discord"></i>
+    <span>Discord</span>
+</a>
+
+   <a id="tiktokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="link">
+    <i class="fa-brands fa-tiktok"></i>
+    <span>TikTok</span>
+</a>
+
+    <a id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="link">
+    <i class="fa-brands fa-instagram"></i>
+    <span>Instagram</span>
+</a>
+
+    <a id="youtubeLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="link">
+    <i class="fa-brands fa-youtube"></i>
+    <span>YouTube</span>
+</a>
+
+</div>
+
+
+        <div class="stats">
+    <p>👁️ Visites du profil</p>
+    <h2 id="visits">0</h2>
+</div>
+
+<!-- BOUTON CONFIGURATION -->
+
+<button id="settingsBtn" class="settings-btn">
+    <i class="fa-solid fa-gear"></i>
+    Configuration
+</button>
+
+<!-- PANNEAU DE CONFIGURATION -->
+
+<div id="settingsPanel" class="settings-panel">
+
+    <h2>GHOSTFACE SETTINGS</h2>
+
+    <label>Nom du profil</label>
+    <input id="profileName" placeholder="Ton nom">
+
+    <label>Description</label>
+    <input id="profileDescription" placeholder="Ta description">
+
+    <label>Discord</label>
+    <input id="discordUrl" placeholder="Lien Discord">
+
+    <label>TikTok</label>
+    <input id="tiktokUrl" placeholder="Lien TikTok">
+
+    <label>Instagram</label>
+    <input id="instagramUrl" placeholder="Lien Instagram">
+
+    <label>YouTube</label>
+    <input id="youtubeUrl" placeholder="Lien YouTube">
+    
+    <label>Photo de profil</label>
+    <input type="file" id="profileUpload" accept="image/*">
+    
+    <label>Image de fond</label>
+    <input type="file" id="backgroundUpload" accept="image/*">
+    
+    <button id="saveSettings">ENREGISTRER</button>
+
+    <p id="saveMessage"></p>
+
+</div>
+
+<footer>
+    © 2026 GHOSTFACE
+</footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
