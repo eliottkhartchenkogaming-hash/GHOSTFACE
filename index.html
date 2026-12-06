@@ -17,7 +17,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     <main class="container">
 
         <div class="profile">
-            <img src="images/profil.png"fff?text=GF"
+            <img src="images/profil.png"
                  alt="Photo de profil">
 
             <h1>GHOSTFACE</h1>
@@ -25,7 +25,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
             <p>Bienvenue dans mon univers.</p>
         </div>
 
-        <div class="links">
+
 
 
 <div class="links">
@@ -57,6 +57,17 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     <p>👁️ Visites du profil</p>
     <h2 id="visits">0</h2>
 </div>
+<div id="loginPanel" class="login-panel">
+    <h2>CONNEXION ADMIN</h2>
+
+    <input type="email" id="adminEmail" placeholder="Adresse e-mail">
+
+    <input type="password" id="adminPassword" placeholder="Mot de passe">
+
+    <button id="loginBtn">SE CONNECTER</button>
+
+    <p id="loginMessage"></p>
+</div>
 
 <!-- BOUTON CONFIGURATION -->
 
@@ -70,6 +81,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 <div id="settingsPanel" class="settings-panel">
 
     <h2>GHOSTFACE SETTINGS</h2>
+    
+    <button id="logoutBtn">SE DÉCONNECTER</button>
 
     <label>Nom du profil</label>
     <input id="profileName" placeholder="Ton nom">
@@ -106,7 +119,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
 </footer>
 
     </main>
-
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="script.js"></script>
 
 </body>

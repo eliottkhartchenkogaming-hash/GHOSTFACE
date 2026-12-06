@@ -470,3 +470,11 @@ body::after {
     margin-top: 12px;
     color: #c084fc;
 }
+/* PANNEAU DE CONNEXION */
+.login-panel {
+    display: none;
+}
+
+.login-panel.active {
+    display: block;
+}
