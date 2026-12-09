@@ -9,206 +9,247 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
-<!-- CURSEUR GHOSTFACE -->
 
-<div id="ghostCursor">
-    <svg viewBox="0 0 64 64" width="48" height="48">
-        <!-- Lame du couteau -->
-        <path d="M12 52 L43 8 L50 3 L47 16 L19 55 Z"
-              fill="#eeeeee" stroke="#8b001b" stroke-width="2"/>
+    <!-- CURSEUR GHOSTFACE -->
+    <div id="ghostCursor">
+        <svg viewBox="0 0 64 64" width="48" height="48">
+            <!-- Lame du couteau -->
+            <path d="M12 52 L43 8 L50 3 L47 16 L19 55 Z"
+                  fill="#eeeeee" stroke="#8b001b" stroke-width="2"/>
 
-        <!-- Reflet rouge -->
-        <path d="M43 8 L47 16 L19 55 L25 39 Z"
-              fill="#ff1744"/>
+            <!-- Reflet rouge -->
+            <path d="M43 8 L47 16 L19 55 L25 39 Z"
+                  fill="#ff1744"/>
 
-        <!-- Manche -->
-        <path d="M10 48 L19 55 L13 62 L5 55 Z"
-              fill="#720020" stroke="#ff1744" stroke-width="2"/>
+            <!-- Manche -->
+            <path d="M10 48 L19 55 L13 62 L5 55 Z"
+                  fill="#720020" stroke="#ff1744" stroke-width="2"/>
 
-        <!-- Goutte de sang -->
-        <path d="M51 34 C51 34 44 43 44 48 A7 7 0 0 0 58 48 C58 43 51 34 51 34Z"
-              fill="#ff003c"/>
-    </svg>
-</div>
-
-<!-- FLASH ROUGE PLEIN ÉCRAN -->
-<div id="bloodFlash"></div>
-<!-- QUESTION FILM D'HORREUR -->
-
-<div id="ghostQuestion" class="ghost-question">
-    <div class="ghost-question-box">
-        <h2>💀 WELCOME TO THE GHOST WORLD 💀</h2>
-
-        <p>Quel est ton film d'horreur préféré ?</p>
-
-        <input
-            type="text"
-            id="ghostAnswer"
-            placeholder="Écris ta réponse..."
-            maxlength="300"
-        >
-
-        <button id="sendGhostAnswer">
-            ENVOYER MA RÉPONSE
-        </button>
-
-        <p id="ghostAnswerMessage"></p>
+            <!-- Goutte de sang -->
+            <path d="M51 34 C51 34 44 43 44 48 A7 7 0 0 0 58 48 C58 43 51 34 51 34Z"
+                  fill="#ff003c"/>
+        </svg>
     </div>
-</div>
+
+    <!-- FLASH ROUGE PLEIN ÉCRAN -->
+    <div id="bloodFlash"></div>
+
+    <!-- QUESTION PREMIÈRE VISITE -->
+    <div id="ghostQuestion" class="ghost-question">
+        <div class="ghost-question-box">
+            <h2>💀 WELCOME TO THE GHOST WORLD 💀</h2>
+
+            <p>Quel est ton film d'horreur préféré ?</p>
+
+            <input
+                type="text"
+                id="ghostAnswer"
+                placeholder="Écris ta réponse..."
+                maxlength="300"
+            >
+
+            <button id="sendGhostAnswer">
+                ENVOYER MA RÉPONSE
+            </button>
+
+            <p id="ghostAnswerMessage"></p>
+        </div>
+    </div>
+
+    <!-- CONTENU PRINCIPAL -->
     <main class="container">
 
+        <!-- PROFIL -->
         <div class="profile">
-            <img src="images/profil.png"
-                 alt="Photo de profil">
+            <img src="images/profil.png" alt="Photo de profil">
 
             <h1>GHOSTFACE</h1>
 
             <p>Bienvenue dans mon univers.</p>
         </div>
 
+        <!-- RÉSEAUX SOCIAUX -->
+        <div class="links">
 
+            <a id="discordLink"
+               href="https://discord.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="link">
+                <i class="fa-brands fa-discord"></i>
+                <span>Discord</span>
+            </a>
 
+            <a id="tiktokLink"
+               href="https://www.tiktok.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="link">
+                <i class="fa-brands fa-tiktok"></i>
+                <span>TikTok</span>
+            </a>
 
-<div class="links">
+            <a id="instagramLink"
+               href="https://www.instagram.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="link">
+                <i class="fa-brands fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
 
-    <a id="discordLink" href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="link">
-    <i class="fa-brands fa-discord"></i>
-    <span>Discord</span>
-</a>
+            <a id="youtubeLink"
+               href="https://www.youtube.com/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="link">
+                <i class="fa-brands fa-youtube"></i>
+                <span>YouTube</span>
+            </a>
 
-   <a id="tiktokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="link">
-    <i class="fa-brands fa-tiktok"></i>
-    <span>TikTok</span>
-</a>
+        </div>
 
-    <a id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="link">
-    <i class="fa-brands fa-instagram"></i>
-    <span>Instagram</span>
-</a>
-
-    <a id="youtubeLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="link">
-    <i class="fa-brands fa-youtube"></i>
-    <span>YouTube</span>
-</a>
-
-</div>
-
-
+        <!-- COMPTEUR PUBLIC -->
         <div class="stats">
-    <p>👁️ Visites du profil</p>
-    <h2 id="visits">0</h2>
-</div>
-<div id="loginPanel" class="login-panel">
-    <h2>💀 GHOSTFACE ACCESS 💀</h2>
+            <p>👁️ Visites du profil</p>
+            <h2 id="visits">0</h2>
+        </div>
 
-    <input type="email" id="adminEmail" placeholder="IDENTIFIANT ADMIN">
-    <input type="password" id="adminPassword" placeholder="MOT DE PASSE SECRET">
-    <button id="loginBtn">ACCÉDER AU SYSTÈME</button>
+        <!-- CONNEXION ADMINISTRATEUR -->
+        <div id="loginPanel" class="login-panel">
+            <h2>💀 GHOSTFACE ACCESS 💀</h2>
 
-    <p id="loginMessage"></p>
-</div>
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="IDENTIFIANT ADMIN"
+            >
 
-<!-- BOUTON CONFIGURATION -->
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="MOT DE PASSE SECRET"
+            >
 
-<button id="settingsBtn" class="settings-btn">
-    <i class="fa-solid fa-gear"></i>
-    Configuration
-</button>
+            <button id="loginBtn">
+                ACCÉDER AU SYSTÈME
+            </button>
 
-<!-- PANNEAU DE CONFIGURATION -->
+            <p id="loginMessage"></p>
+        </div>
 
-<div id="settingsPanel" class="settings-panel">
+        <!-- BOUTON CONFIGURATION -->
+        <button id="settingsBtn" class="settings-btn">
+            <i class="fa-solid fa-gear"></i>
+            Configuration
+        </button>
 
-    <h2>GHOSTFACE SETTINGS</h2>
-    
-    <button id="logoutBtn">QUITTER LE MODE GHOST</button>
-<!-- STATISTIQUES PRIVÉES ADMIN -->
+        <!-- PANNEAU DE CONFIGURATION -->
+        <div id="settingsPanel" class="settings-panel">
 
-<div class="private-stats">
-<!-- REPONSES DES VISITEURS -->
+            <h2>GHOSTFACE SETTINGS</h2>
 
-<!-- REPONSES DES VISITEURS -->
+            <button id="logoutBtn">
+                QUITTER LE MODE GHOST
+            </button>
 
-<div class="visitor-answers">
-    <h3>💀 MESSAGES DES VISITEURS</h3>
+            <!-- RÉPONSES DES VISITEURS -->
+            <div class="visitor-answers">
 
-    <div id="visitorAnswers">
-        Chargement des réponses...
-    </div>
+                <h3>💀 MESSAGES DES VISITEURS</h3>
 
-    <button id="refreshAnswers">
-        <i class="fa-solid fa-rotate"></i>
-        ACTUALISER LES RÉPONSES
-    </button>
-</div>
+                <div id="visitorAnswers">
+                    Chargement des réponses...
+                </div>
 
+                <button id="refreshAnswers">
+                    <i class="fa-solid fa-rotate"></i>
+                    ACTUALISER LES RÉPONSES
+                </button>
 
-<!-- STATISTIQUES PRIVEES -->
+            </div>
 
-<div class="private-stats">
+            <!-- STATISTIQUES PRIVÉES -->
+            <div class="private-stats">
 
-    <h3>STATISTIQUES PRIVÉES</h3>
+                <h3>STATISTIQUES PRIVÉES</h3>
 
-    <p>Visites aujourd'hui</p>
-    <h2 id="visitsToday">0</h2>
+                <p>Visites aujourd'hui</p>
+                <h2 id="visitsToday">0</h2>
 
-    <p>Visites cette semaine</p>
-    <h2 id="visitsWeek">0</h2>
+                <p>Visites cette semaine</p>
+                <h2 id="visitsWeek">0</h2>
 
-</div>
-    <label>Nom du profil</label>
-    <input id="profileName" placeholder="Ton nom">
+            </div>
 
-    <label>Description</label>
-    <input id="profileDescription" placeholder="Ta description">
+            <!-- MODIFICATION DU PROFIL -->
+            <label for="profileName">Nom du profil</label>
+            <input id="profileName" placeholder="Ton nom">
 
-    <label>Discord</label>
-    <input id="discordUrl" placeholder="Lien Discord">
+            <label for="profileDescription">Description</label>
+            <input id="profileDescription" placeholder="Ta description">
 
-    <label>TikTok</label>
-    <input id="tiktokUrl" placeholder="Lien TikTok">
+            <!-- MODIFICATION DES LIENS -->
+            <label for="discordUrl">Discord</label>
+            <input id="discordUrl" placeholder="Lien Discord">
 
-    <label>Instagram</label>
-    <input id="instagramUrl" placeholder="Lien Instagram">
+            <label for="tiktokUrl">TikTok</label>
+            <input id="tiktokUrl" placeholder="Lien TikTok">
 
-    <label>YouTube</label>
-    <input id="youtubeUrl" placeholder="Lien YouTube">
-    
-    <label>Photo de profil</label>
-    <input type="file" id="profileUpload" accept="image/*">
-    
-    <label>Image de fond</label>
-    <input type="file" id="backgroundUpload" accept="image/*">
-    
-    <!-- ENREGISTRER LE PROFIL -->
+            <label for="instagramUrl">Instagram</label>
+            <input id="instagramUrl" placeholder="Lien Instagram">
 
-<button id="saveProfile">ENREGISTRER LE PROFIL 👤</button>
+            <label for="youtubeUrl">YouTube</label>
+            <input id="youtubeUrl" placeholder="Lien YouTube">
 
-<!-- ENREGISTRER LES LIENS -->
+            <!-- CHANGEMENT DES IMAGES -->
+            <label for="profileUpload">Photo de profil</label>
+            <input
+                type="file"
+                id="profileUpload"
+                accept="image/*"
+            >
 
-<button id="saveSettings">ENREGISTRER LES LIENS 💜</button>
+            <label for="backgroundUpload">Image de fond</label>
+            <input
+                type="file"
+                id="backgroundUpload"
+                accept="image/*"
+            >
 
-<p id="saveMessage"></p>
+            <!-- ENREGISTRER LE PROFIL -->
+            <button id="saveProfile">
+                ENREGISTRER LE PROFIL 👤
+            </button>
 
-</div>
+            <!-- ENREGISTRER LES LIENS -->
+            <button id="saveSettings">
+                ENREGISTRER LES LIENS 💜
+            </button>
 
-<footer>
-    © 2026 GHOSTFACE
-</footer>
+            <p id="saveMessage"></p>
+
+        </div>
+
+        <!-- PIED DE PAGE -->
+        <footer>
+            © 2026 GHOSTFACE
+        </footer>
 
     </main>
+
+    <!-- NOTIFICATIONS GHOSTFACE -->
+    <div id="ghostNotifications"></div>
+
+    <!-- CONNEXION SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JAVASCRIPT DU SITE -->
     <script src="script.js"></script>
-
-<!-- NOTIFICATIONS GHOSTFACE -->
-
-<!-- CONTENEUR DES NOTIFICATIONS GHOSTFACE -->
-
-<div id="ghostNotifications"></div>
 
 </body>
 </html>
