@@ -20,23 +20,22 @@ supabaseClient
             console.log("Données GHOSTFACE :", data);
         }
     });
-// COMPTEUR DE VISITES GHOSTFACE
+// COMPTEUR DE VISITES GLOBAL GHOSTFACE
 
-let visites = localStorage.getItem("ghostface_visites");
+async function compterVisite() {
 
-// Si aucune visite n'existe
-if (visites === null) {
-    visites = 0;
+    const { data, error } = await supabaseClient
+        .rpc("increment_ghostface_visits");
+
+    if (error) {
+        console.error("Erreur compteur de visites :", error);
+        return;
+    }
+
+    document.getElementById("visits").textContent = data;
 }
 
-// Ajouter une visite
-visites++;
-
-// Sauvegarder le nombre
-localStorage.setItem("ghostface_visites", visites);
-
-// Afficher le compteur
-document.getElementById("visits").textContent = visites;
+compterVisite();
 
 
 // OUVERTURE DU PANNEAU DE CONFIGURATION
@@ -47,13 +46,15 @@ const settingsPanel = document.getElementById("settingsPanel");
 settingsBtn.addEventListener("click", async function() {
     const { data } = await supabaseClient.auth.getSession();
 
-   if (data.session) {
-    settingsPanel.classList.toggle("active");
-    document.getElementById("loginPanel").classList.remove("active");
-} else {
-    settingsPanel.classList.remove("active");
-    document.getElementById("loginPanel").classList.add("active");
-}
+    if (data.session) {
+        settingsPanel.classList.toggle("active");
+        document.getElementById("loginPanel").classList.remove("active");
+        chargerStatistiquesPrivees();
+        chargerReponsesVisiteurs();
+    } else {
+        settingsPanel.classList.remove("active");
+        document.getElementById("loginPanel").classList.add("active");
+    }
 });
 
 // ENREGISTREMENT DES LIENS
@@ -104,9 +105,8 @@ document.getElementById("saveSettings").addEventListener("click", async function
     document.getElementById("youtubeLink").href =
         liens.youtube || "https://www.youtube.com/";
 
-    document.getElementById("saveMessage").textContent =
-        "Liens enregistrés dans Supabase !";
-});
+    afficherNotification("Liens enregistrés avec succès !", "💜");
+    });
 
 // CHARGEMENT DES LIENS ENREGISTRÉS
 
@@ -218,7 +218,7 @@ chargerPhotoProfil();
 
 // MODIFICATION DU NOM ET DE LA DESCRIPTION
 
-document.getElementById("saveSettings").addEventListener("click", async function() {
+document.getElementById("saveProfile").addEventListener("click", async function() {
 
     const { data: sessionData } = await supabaseClient.auth.getSession();
 
@@ -249,8 +249,7 @@ document.getElementById("saveSettings").addEventListener("click", async function
     document.querySelector(".profile h1").textContent = nom;
     document.querySelector(".profile p").textContent = description;
 
-    document.getElementById("saveMessage").textContent =
-        "Profil enregistré dans Supabase !";
+    afficherNotification("Profil mis à jour avec succès !", "👤");
 });
 
 // CHARGEMENT DU NOM ET DE LA DESCRIPTION
@@ -355,6 +354,30 @@ backgroundUpload.addEventListener("change", async function() {
 
 chargerFond();
 
+// CHARGEMENT DES STATISTIQUES PRIVÉES
+
+async function chargerStatistiquesPrivees() {
+
+    const { data: sessionData } =
+        await supabaseClient.auth.getSession();
+
+    if (!sessionData.session) return;
+
+    const { data, error } = await supabaseClient
+        .rpc("get_ghostface_private_stats");
+
+    if (error) {
+        console.error("Erreur statistiques :", error);
+        return;
+    }
+
+    document.getElementById("visitsToday").textContent =
+        data[0].visits_today;
+
+    document.getElementById("visitsWeek").textContent =
+        data[0].visits_week;
+}
+
 // CONNEXION ADMIN GHOSTFACE
 
 const loginBtn = document.getElementById("loginBtn");
@@ -372,10 +395,10 @@ loginBtn.addEventListener("click", async function() {
         document.getElementById("loginMessage").textContent =
             "Erreur : " + error.message;
     } else {
-        document.getElementById("loginMessage").textContent =
-            "Connexion réussie !";
+        afficherNotification("Connexion réussie ! Bienvenue !", "🔓");
             document.getElementById("loginPanel").classList.remove("active");
 settingsPanel.classList.add("active");
+chargerStatistiquesPrivees();
     }
 });
 // DÉCONNEXION ADMIN GHOSTFACE
@@ -388,3 +411,235 @@ logoutBtn.addEventListener("click", async function() {
     settingsPanel.classList.remove("active");
     document.getElementById("loginPanel").classList.add("active");
 });
+// POP-UP PREMIERE VISITE GHOSTFACE
+
+const ghostQuestion = document.getElementById("ghostQuestion");
+
+if (!localStorage.getItem("ghostface_question_vue")) {
+    ghostQuestion.classList.add("active");
+}
+// ENVOI DES REPONSES GHOSTFACE
+
+document.getElementById("sendGhostAnswer").addEventListener("click", async function() {
+
+    const answerInput = document.getElementById("ghostAnswer");
+    const message = document.getElementById("ghostAnswerMessage");
+    const answer = answerInput.value.trim();
+
+    if (!answer) {
+        message.textContent = "Écris d'abord ton film préféré !";
+        return;
+    }
+
+    this.disabled = true;
+    message.textContent = "Envoi en cours...";
+
+    const { error } = await supabaseClient
+        .from("ghostface_answers")
+        .insert([{ answer: answer }]);
+
+    if (error) {
+        console.error(error);
+        message.textContent = "Erreur lors de l'envoi. Réessaie.";
+        this.disabled = false;
+        return;
+    }
+
+    localStorage.setItem("ghostface_question_vue", "true");
+
+    afficherNotification("Merci pour ta réponse !", "💀");
+
+    setTimeout(function() {
+        document.getElementById("ghostQuestion").classList.remove("active");
+    }, 1500);
+});
+// CHARGEMENT DES REPONSES DES VISITEURS
+
+async function chargerReponsesVisiteurs() {
+
+    const zoneReponses = document.getElementById("visitorAnswers");
+
+    const { data: sessionData } =
+        await supabaseClient.auth.getSession();
+
+    if (!sessionData.session) {
+        zoneReponses.textContent = "Accès réservé à l'administrateur.";
+        return;
+    }
+
+    const { data, error } = await supabaseClient
+        .from("ghostface_answers")
+        .select("id, answer, created_at")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Erreur réponses :", error);
+        zoneReponses.textContent = "Impossible de charger les réponses.";
+        return;
+    }
+
+    zoneReponses.innerHTML = "";
+
+    if (data.length === 0) {
+        zoneReponses.textContent = "Aucune réponse pour le moment.";
+        return;
+    }
+
+    data.forEach(function(reponse) {
+
+        const bloc = document.createElement("div");
+        bloc.className = "visitor-answer";
+
+        const film = document.createElement("strong");
+        film.textContent = reponse.answer;
+
+        const date = document.createElement("small");
+        date.textContent = new Date(reponse.created_at)
+            .toLocaleString("fr-FR");
+
+        bloc.appendChild(film);
+        bloc.appendChild(date);
+
+        // BOUTON SUPPRIMER
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "🔪🩸 SUPPRIMER";
+        deleteBtn.className = "delete-answer";
+
+        deleteBtn.addEventListener("click", async function() {
+
+            const confirmation = confirm(
+                "Veux-tu vraiment supprimer cette réponse ?"
+            );
+
+            if (!confirmation) return;
+
+            const { error } = await supabaseClient
+                .from("ghostface_answers")
+                .delete()
+                .eq("id", reponse.id);
+
+            if (error) {
+                alert("Erreur lors de la suppression.");
+                console.error(error);
+                return;
+            }
+
+            chargerReponsesVisiteurs();
+        });
+
+        bloc.appendChild(deleteBtn);
+        zoneReponses.appendChild(bloc);
+
+    });
+}
+
+
+// BOUTON ACTUALISER LES REPONSES
+
+document.getElementById("refreshAnswers").addEventListener("click", function() {
+    chargerReponsesVisiteurs();
+});
+// CURSEUR PERSONNALISÉ GHOSTFACE
+
+const ghostCursor = document.getElementById("ghostCursor");
+
+document.addEventListener("mousemove", function(e) {
+
+    ghostCursor.style.left = e.clientX + "px";
+    ghostCursor.style.top = e.clientY + "px";
+
+    // CREATION DES GOUTTES DE SANG
+
+    const drop = document.createElement("div");
+
+    drop.className = "blood-drop";
+
+    drop.style.left = e.clientX + "px";
+    drop.style.top = e.clientY + "px";
+
+    document.body.appendChild(drop);
+
+    // SUPPRESSION APRES ANIMATION
+
+    setTimeout(function() {
+        drop.remove();
+    }, 700);
+
+});
+// ECLABOUSSURE DE SANG AU CLIC
+
+document.addEventListener("click", function(e) {
+
+    const splash = document.createElement("div");
+
+    splash.className = "blood-splash";
+
+    splash.style.left = e.clientX + "px";
+    splash.style.top = e.clientY + "px";
+
+    document.body.appendChild(splash);
+
+    setTimeout(function() {
+        splash.remove();
+    }, 600);
+
+});
+// FLASH ROUGE ET TREMBLEMENT AU CLIC
+
+document.addEventListener("click", function() {
+
+    const flash = document.getElementById("bloodFlash");
+
+    // FLASH ROUGE
+    flash.classList.remove("active");
+
+    void flash.offsetWidth;
+
+    flash.classList.add("active");
+
+    // TREMBLEMENT DE L'ECRAN
+    document.body.classList.remove("screen-shake");
+
+    void document.body.offsetWidth;
+
+    document.body.classList.add("screen-shake");
+
+    setTimeout(function() {
+        document.body.classList.remove("screen-shake");
+    }, 250);
+
+});
+// NOTIFICATIONS GHOSTFACE MULTIPLES
+
+function afficherNotification(message, icone = "💀") {
+
+    const conteneur = document.getElementById("ghostNotifications");
+
+    const notification = document.createElement("div");
+    notification.className = "ghost-notification";
+
+    const symbole = document.createElement("span");
+    symbole.className = "ghost-notification-icon";
+    symbole.textContent = icone;
+
+    const texte = document.createElement("span");
+    texte.textContent = message;
+
+    notification.appendChild(symbole);
+    notification.appendChild(texte);
+
+    conteneur.appendChild(notification);
+
+    // DISPARITION AUTOMATIQUE
+
+    setTimeout(function() {
+
+        notification.classList.add("hide");
+
+        setTimeout(function() {
+            notification.remove();
+        }, 400);
+
+    }, 3500);
+}

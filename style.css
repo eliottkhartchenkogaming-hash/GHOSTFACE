@@ -455,7 +455,8 @@ body::after {
     border-radius: 7px;
 }
 
-#saveSettings {
+#saveSettings,
+#saveProfile {
     margin-top: 20px;
     padding: 12px;
     width: 100%;
@@ -477,4 +478,514 @@ body::after {
 
 .login-panel.active {
     display: block;
+}
+/* CONNEXION ADMIN GHOSTFACE */
+
+.login-panel {
+    display: none;
+    margin: 25px auto;
+    padding: 28px 22px;
+    max-width: 340px;
+    background: linear-gradient(145deg, #10051d, #050308);
+    border: 1px solid #a855f7;
+    border-radius: 18px;
+    box-shadow:
+        0 0 15px rgba(168, 85, 247, 0.5),
+        inset 0 0 20px rgba(168, 85, 247, 0.08);
+    animation: apparition 0.5s ease;
+}
+
+.login-panel.active {
+    display: block;
+}
+
+.login-panel h2 {
+    color: #d8a4ff;
+    text-align: center;
+    letter-spacing: 3px;
+    text-shadow: 0 0 12px #a855f7;
+    margin-bottom: 25px;
+}
+
+.login-panel input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    margin-bottom: 15px;
+    background: #08040e;
+    color: white;
+    border: 1px solid #7135a8;
+    border-radius: 9px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.login-panel input:focus {
+    border-color: #c084fc;
+    box-shadow: 0 0 12px #9333ea;
+}
+
+.login-panel input::placeholder {
+    color: #9b83ad;
+}
+
+.login-panel button {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(90deg, #6b21a8, #a855f7);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-panel button:hover {
+    box-shadow: 0 0 20px #a855f7;
+    transform: scale(1.03);
+}
+
+#loginMessage {
+    color: #d8a4ff;
+    text-align: center;
+    margin-top: 15px;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* BOUTON DECONNEXION GHOSTFACE */
+
+#logoutBtn {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 15px;
+    background: linear-gradient(90deg, #6b21a8, #a855f7);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#logoutBtn:hover {
+    box-shadow: 0 0 20px #a855f7;
+    transform: scale(1.03);
+}
+/* FENETRE QUESTION GHOSTFACE */
+
+.ghost-question {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.ghost-question.active {
+    display: flex;
+}
+
+.ghost-question-box {
+    width: 100%;
+    max-width: 380px;
+    padding: 30px 22px;
+    text-align: center;
+    background: linear-gradient(145deg, #10051d, #050308);
+    border: 1px solid #a855f7;
+    border-radius: 18px;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+    animation: apparition 0.5s ease;
+}
+
+.ghost-question-box h2 {
+    color: #d8a4ff;
+    font-size: 19px;
+    text-shadow: 0 0 12px #a855f7;
+    margin-bottom: 20px;
+}
+
+.ghost-question-box p {
+    color: white;
+    margin-bottom: 18px;
+}
+
+.ghost-question-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    background: #08040e;
+    color: white;
+    border: 1px solid #7135a8;
+    border-radius: 9px;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.ghost-question-box button {
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(90deg, #6b21a8, #a855f7);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.ghost-question-box button:hover {
+    box-shadow: 0 0 20px #a855f7;
+}
+/* MESSAGES DES VISITEURS */
+
+.visitor-answers {
+    margin-top: 25px;
+    padding: 20px;
+    background: linear-gradient(145deg, #10051d, #050308);
+    border: 1px solid #a855f7;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+}
+
+.visitor-answers h3 {
+    color: #d8a4ff;
+    text-align: center;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #a855f7;
+    margin-bottom: 20px;
+}
+
+.visitor-answer {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #08040e;
+    border: 1px solid #7135a8;
+    border-radius: 9px;
+    color: white;
+}
+
+.visitor-answer small {
+    display: block;
+    margin-top: 8px;
+    color: #b98bd8;
+}
+/* BOUTON ACTUALISER LES REPONSES */
+
+#refreshAnswers {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    background: linear-gradient(90deg, #6b21a8, #a855f7);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#refreshAnswers:hover {
+    box-shadow: 0 0 20px #a855f7;
+    transform: scale(1.03);
+}
+/* STATISTIQUES PRIVEES GHOSTFACE */
+
+.private-stats {
+    margin-top: 25px;
+    margin-bottom: 30px;
+    padding: 22px;
+    background: linear-gradient(145deg, #10051d, #050308);
+    border: 1px solid #a855f7;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+}
+
+.private-stats h3 {
+    color: #d8a4ff;
+    text-align: center;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #a855f7;
+    margin-bottom: 20px;
+}
+
+.private-stats p {
+    color: #b98bd8;
+    text-align: center;
+    margin: 15px 0 5px;
+}
+
+.private-stats h2 {
+    color: white;
+    text-align: center;
+    font-size: 30px;
+    text-shadow: 0 0 12px #a855f7;
+    margin: 5px 0 15px;
+}
+/* BOUTON SUPPRIMER UNE REPONSE */
+
+.delete-answer {
+    margin-top: 12px;
+    padding: 9px 15px;
+    background: linear-gradient(135deg, #5a0010, #a00030);
+    color: white;
+    border: 1px solid #ff1744;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(255, 0, 60, 0.4);
+    transition: 0.3s;
+}
+
+.delete-answer:hover {
+    background: #d00040;
+    box-shadow: 0 0 18px #ff1744;
+    transform: scale(1.05);
+}
+/* CURSEUR PERSONNALISÉ GHOSTFACE */
+
+body {
+    cursor: url("https://cur.cursors-4u.net/weapons/wea-10/wea1021.cur"), auto;
+}
+
+/* Curseur au survol des boutons et liens */
+
+button,
+a,
+input {
+    cursor: url("https://cur.cursors-4u.net/weapons/wea-10/wea1021.cur"), pointer;
+}
+/* CURSEUR GHOSTFACE */
+
+body {
+    cursor: none !important;
+}
+
+a, button, input, textarea {
+    cursor: none !important;
+}
+
+#ghostCursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    pointer-events: none;
+    z-index: 999999;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 5px #ff003c)
+            drop-shadow(0 0 12px #ff003c);
+}
+
+#ghostCursor svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Effet lumineux rouge */
+
+#ghostCursor::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #ff003c;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff003c,
+                0 0 20px #ff003c;
+    right: 3px;
+    bottom: 3px;
+}
+/* TRAÎNÉE DE SANG GHOSTFACE */
+
+.blood-drop {
+    position: fixed;
+    width: 7px;
+    height: 7px;
+    background: #ff003c;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    pointer-events: none;
+    z-index: 999998;
+    box-shadow: 0 0 8px #ff003c,
+                0 0 15px #a00020;
+    animation: bloodFade 0.7s ease-out forwards;
+}
+
+@keyframes bloodFade {
+    0% {
+        opacity: 1;
+        transform: rotate(-45deg) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(-45deg) scale(0.2);
+    }
+}/* ECLABOUSSURE DE SANG AU CLIC */
+
+.blood-splash {
+    position: fixed;
+    width: 65px;
+    height: 65px;
+    pointer-events: none;
+    z-index: 999997;
+    transform: translate(-50%, -50%);
+    animation: bloodSplash 0.6s ease-out forwards;
+}
+
+.blood-splash::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 50% 50%, #ff003c 0 12%, transparent 14%),
+        radial-gradient(circle at 20% 30%, #ff003c 0 5%, transparent 7%),
+        radial-gradient(circle at 80% 25%, #a00020 0 6%, transparent 8%),
+        radial-gradient(circle at 25% 80%, #d00030 0 7%, transparent 9%),
+        radial-gradient(circle at 80% 75%, #ff003c 0 5%, transparent 7%);
+    filter: drop-shadow(0 0 8px #ff003c);
+}
+
+@keyframes bloodSplash {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.3);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.8);
+    }
+}
+/* EFFET IMPACT GHOSTFACE */
+
+#bloodFlash {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 0, 40, 0.65);
+    pointer-events: none;
+    z-index: 999996;
+    opacity: 0;
+}
+
+#bloodFlash.active {
+    animation: bloodFlashEffect 0.45s ease-out;
+}
+
+@keyframes bloodFlashEffect {
+    0% {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+body.screen-shake {
+    animation: ghostShake 0.25s ease;
+}
+
+@keyframes ghostShake {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    20% {
+        transform: translate(-4px, 2px);
+    }
+
+    40% {
+        transform: translate(4px, -2px);
+    }
+
+    60% {
+        transform: translate(-3px, -2px);
+    }
+
+    80% {
+        transform: translate(3px, 2px);
+    }
+}
+/* CONTENEUR DES NOTIFICATIONS GHOSTFACE */
+
+#ghostNotifications {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    z-index: 999995;
+    pointer-events: none;
+}
+
+/* NOTIFICATION INDIVIDUELLE */
+
+.ghost-notification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 22px;
+    background: linear-gradient(135deg, #10051c, #24002e);
+    border: 1px solid #b000ff;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    box-shadow: 0 0 10px #8a00ff,
+                0 0 25px rgba(138, 0, 255, 0.5);
+
+    animation: notificationEnter 0.4s ease forwards;
+}
+
+.ghost-notification-icon {
+    font-size: 22px;
+    filter: drop-shadow(0 0 6px #ff003c);
+}
+
+.ghost-notification.hide {
+    animation: notificationExit 0.4s ease forwards;
+}
+
+@keyframes notificationEnter {
+    from {
+        opacity: 0;
+        transform: translateX(120%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes notificationExit {
+    to {
+        opacity: 0;
+        transform: translateX(120%);
+    }
 }
